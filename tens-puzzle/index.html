@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tens Puzzle — Make 10 Number Game</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="safe-area" aria-hidden="true"></div>
+<main id="startup" class="overlay" aria-busy="true">
+  <section class="panel">
+    <div class="tiles" aria-hidden="true"><i>3</i><span>+</span><i>7</i><span>=</span><b>10</b></div>
+    <h1>Tens Puzzle</h1>
+    <p>Drag a rectangle over numbers summing to 10.</p>
+    <p id="startup-status" role="status">Preparing board...</p>
+    <button id="startup-retry" type="button" hidden>Retry</button>
+  </section>
+</main>
+<canvas id="game" aria-label="Tens Puzzle game board" hidden></canvas>
+<div id="text-dialog" class="overlay" role="dialog" aria-modal="true" aria-label="Score Summary" hidden>
+  <section class="panel">
+    <h2>Daily Result</h2>
+    <pre id="text-content"></pre>
+    <p>Copy or screenshot your score summary.</p>
+    <button id="text-close" type="button">Back to Game</button>
+  </section>
+</div>
+</body>
+</html>

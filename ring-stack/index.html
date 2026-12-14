@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Ring Stack — A tactile color-sorting ring puzzle. Free to play in your browser on mobile and desktop.">
+<meta name="theme-color" content="#EDE2D2">
+<title>Ring Stack — Color Sorting Puzzle</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="safe-area" aria-hidden="true"></div>
+<main id="startup" class="overlay" aria-busy="true">
+  <section class="panel">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>Ring Stack</h1>
+    <p>Sort 3 matching rings onto each peg</p>
+    <p id="startup-status" role="status">Preparing board &amp; local progress…<br>If loading takes too long, please refresh the page.</p>
+    <button id="startup-retry" type="button" hidden>Try Again</button>
+  </section>
+</main>
+<canvas id="game" aria-label="Ring Stack puzzle board" hidden></canvas>
+<div id="save-status" role="status" hidden>
+  <span id="save-message"></span>
+  <button id="save-retry" type="button" hidden>Retry Save</button>
+</div>
+<div id="text-dialog" class="overlay" role="dialog" aria-modal="true" aria-label="Game Information" hidden>
+  <section class="panel">
+    <h2>Game Information</h2>
+    <pre id="text-content"></pre>
+    <p>Displayed locally on your device — nothing is sent automatically.</p>
+    <button id="text-close" type="button">Back to Game</button>
+  </section>
+</div>
+</body>
+</html>

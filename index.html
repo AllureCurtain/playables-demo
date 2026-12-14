@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playable HTML5 Puzzle Games — Demo Showcase</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-top: #f3ece1;
+      --bg-bot: #e3d5c3;
+      --card: #fbf7f0;
+      --ink: #2a2018;
+      --muted: #5c4b3c;
+      --border: rgba(120, 90, 62, 0.16);
+      --accent-1: #c96f24;
+      --accent-2: #24578a;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 14px 36px rgba(72, 48, 28, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .badge.warm { background: rgba(201, 111, 36, 0.12); color: #9c5215; }
+    .badge.cool { background: rgba(36, 87, 138, 0.12); color: #1f4c7a; }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .specs {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .specs li {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(120, 90, 62, 0.08);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .cta {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta:hover { transform: translateY(-1px); opacity: 0.94; }
+    .cta.warm { background: var(--accent-1); }
+    .cta.cool { background: var(--accent-2); }
+    footer {
+      text-align: center;
+      margin-top: 38px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="eyebrow">HTML5 Instant Playable Demos</span>
+      <h1>Lightweight Puzzle Games</h1>
+      <p>Zero-login, instant-load HTML5 Canvas puzzle games built in pure TypeScript with original logic, handcrafted levels, and responsive desktop &amp; mobile play.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="badge warm">Color Sorting Puzzle</span>
+          <h2>Ring Stack</h2>
+          <p>Stack 3 matching rings onto each peg using a flexible free-stack rule: place any ring onto any non-full peg for deeper planning without deadlocks.</p>
+          <ul class="specs">
+            <li>24 Main Levels</li>
+            <li>24 Daily Challenges</li>
+            <li>3 Handcrafted Themes</li>
+            <li>Solver Hints &amp; Music</li>
+          </ul>
+        </div>
+        <a class="cta warm" href="./ring-stack/">Play Ring Stack</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge cool">Number Clearing Puzzle</span>
+          <h2>Tens Puzzle</h2>
+          <p>Drag a rectangle over numbers 1&ndash;9 that add up to 10&mdash;even spanning across cleared gaps&mdash;to build satisfying combo chains.</p>
+          <ul class="specs">
+            <li>3 Warm-up Puzzles</li>
+            <li>Daily Seeded Board</li>
+            <li>36 Campaign Levels</li>
+            <li>Endless Zen Mode</li>
+          </ul>
+        </div>
+        <a class="cta cool" href="./tens-puzzle/">Play Tens Puzzle</a>
+      </article>
+    </section>
+
+    <footer>
+      Pure TypeScript + HTML5 Canvas &middot; No Login Required &middot; Instant Play in Browser
+    </footer>
+  </main>
+</body>
+</html>
